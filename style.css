@@ -504,6 +504,14 @@ button { font: inherit; cursor: pointer; }
 [data-mode="simple"] .research h3 { font-size: 17px; }
 [data-mode="simple"] .fig-box { display: none; }
 
+/* experience and education become two sections in simple mode */
+.simple-only { display: none !important; }
+[data-mode="simple"] .simple-only { display: flex !important; }
+[data-mode="simple"] .exp { display: block; }
+[data-mode="simple"] .edu { margin-top: 40px; gap: 8px; }
+[data-mode="simple"] .edu .section-head { margin-bottom: 8px; }
+[data-mode="simple"] .edu hr { display: none; }
+
 [data-mode="simple"] .contact { padding-top: 32px; gap: 20px; }
 [data-mode="simple"] .contact-text h2 { font-size: 24px; }
 
