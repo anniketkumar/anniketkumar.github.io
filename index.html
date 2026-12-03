@@ -66,6 +66,37 @@
         <div class="det det-me" style="left: 36.4%; top: 53.3%; width: 26.6%; height: 46.7%;" aria-hidden="true"><span>aniket 0.98</span></div>
       </figure>
     </section>
+
+    <!-- ======================= WORK ======================= -->
+    <section class="section" id="work">
+      <h2 class="section-head"><span class="num mono">01</span><span class="shine">Selected work</span></h2>
+
+      <article class="feature glass">
+        <div class="feature-text">
+          <p class="tags mono"><span>CV</span><span>RL</span><span>simulation</span></p>
+          <h3>AltiSeek</h3>
+          <p class="hook">Fly high and you see more sea. Fly low and you see the person.</p>
+          <p>A simulated rescue drone that decides where, and how high, to search for people at sea on a fixed battery. A detector fine-tuned on real SeaDronesSee footage feeds an altitude-aware Bayesian belief map; classical planners and masked PPO choose the next move, and the same code flies closed-loop in PX4/Gazebo.</p>
+          <p>The honest finding: a calibrated sensor model mattered far more than the learner. PPO trailed the best heuristic in every scenario.</p>
+          <div class="stats">
+            <div><b>0.677 → 0.903</b><span class="mono">found-fraction AUC, naive → calibrated</span></div>
+            <div><b class="violet">−0.16</b><span class="mono">PPO vs best heuristic (AUC)</span></div>
+          </div>
+          <p class="stack mono"><span>PyTorch</span><span>PPO</span><span>PX4 / Gazebo</span><span>ROS 2</span></p>
+          <p class="links"><a href="https://github.com/anniketkumar/altiseek" target="_blank" rel="noopener">Source ↗</a><a href="https://github.com/anniketkumar/altiseek/blob/main/docs/paper.md" target="_blank" rel="noopener">Write-up ↗</a></p>
+        </div>
+        <div class="feature-visual panel full-only">
+          <p class="panel-label mono">illustration · the search loop</p>
+          <svg class="belief" viewBox="0 0 360 240" role="img" aria-label="Illustration: a sea grid shaded by the drone's belief of where a person is, with the drone's path heading toward the brightest area">
+            <rect width="360" height="240" fill="#041029"/>
+            <g class="belief-cells"></g>
+            <polyline class="flight" points="15,225 75,195 135,165 195,135 225,105 255,75" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="255" cy="75" r="7" fill="#e6ecf7"/>
+          </svg>
+          <p class="panel-note mono">brighter = more likely someone is there · the drone also picks its altitude</p>
+        </div>
+      </article>
+    </section>
   </main>
 
   <footer class="footer wrap mono">
