@@ -277,7 +277,15 @@
             <button type="button" class="btn" id="q-speed">speed: 1×</button>
             <button type="button" class="btn" id="q-reset">reset Q-table</button>
           </div>
-          <p class="mono dim small">α 0.5 · γ 0.95 · step −0.04 · wall bump −0.3 · goal +1 · ε decays to 0.05</p>
+          <div class="opt">
+            <span class="mono dim small">click a cell to</span>
+            <div class="seg mono" role="group" aria-label="What a click on the grid does">
+              <button type="button" data-tool="wall" aria-pressed="true">toggle wall</button>
+              <button type="button" data-tool="goal">move goal ★</button>
+              <button type="button" data-tool="start">move start</button>
+            </div>
+          </div>
+          <p class="mono dim small">step −0.04 · wall bump −0.3 · goal +1 · ε decays to 0.05</p>
         </div>
       </div>
     </section>

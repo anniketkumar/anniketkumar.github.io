@@ -379,6 +379,8 @@ button { font: inherit; cursor: pointer; }
 .stats.three b { font-size: 26px; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px; }
 .controls .btn { font-size: 13px; padding: 10px 16px; }
+.opt { display: flex; flex-direction: column; gap: 6px; }
+.opt .seg button { min-height: 38px; font-size: 12px; }
 
 /* ---------- contact ---------- */
 .contact { flex-direction: row; flex-wrap: wrap; gap: 48px; align-items: flex-start; border-top: 1px solid var(--line); padding-top: 56px; }

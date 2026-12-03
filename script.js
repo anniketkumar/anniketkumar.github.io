@@ -115,7 +115,7 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 })();
 
 // ---------- Q-learning playground ----------
-// Tabular Q-learning on a 10x6 gridworld. Runs only while the section is on screen.
+// Tabular RL on a 10x6 gridworld. Runs only while the section is on screen.
 (function () {
   var gridEl = document.getElementById('qgrid');
   if (!gridEl) return;
@@ -146,28 +146,28 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     for (var a = 0; a < 4; a++) if (q[a] === m) c.push(a);
     return c[Math.floor(Math.random() * c.length)];
   }
+  function choose(s) { return Math.random() < eps() ? Math.floor(Math.random() * 4) : best(Q[s]); }
   function move(s, a) {
     var x = s % W + DX[a], y = Math.floor(s / W) + DY[a];
     if (x < 0 || y < 0 || x >= W || y >= H) return -1;
     var n = y * W + x;
     return walls.has(n) ? -1 : n;
   }
+  function endEpisode(reached) {
+    if (reached) { lens.push(len); if (lens.length > 10) lens.shift(); }
+    episodes++; pos = START; len = 0;
+  }
   function step() {
-    var s = pos, q = Q[s];
-    var a = Math.random() < eps() ? Math.floor(Math.random() * 4) : best(q);
+    var s = pos, a = choose(s);
     var n = move(s, a), r, done = false;
     if (n < 0) { n = s; r = -0.3; }
     else if (n === GOAL) { r = 1; done = true; }
     else { r = -0.04; }
     var target = done ? r : r + GAMMA * maxQ(Q[n]);
-    q[a] += ALPHA * (target - q[a]);
+    Q[s][a] += ALPHA * (target - Q[s][a]);
     len++;
-    if (done || len > 300) {
-      if (done) { lens.push(len); if (lens.length > 10) lens.shift(); }
-      episodes++; pos = START; len = 0;
-    } else {
-      pos = n;
-    }
+    if (done || len > 300) endEpisode(done);
+    else pos = n;
   }
   function greedyPath() {
     var p = new Set(), s = START;
@@ -190,11 +190,26 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     gridEl.appendChild(b);
     cells.push(b);
   }
+  // what a click on the grid does: toggle a wall, or move the goal or the start
+  var tool = 'wall';
+  document.querySelectorAll('[data-tool]').forEach(function (t, _, all) {
+    t.addEventListener('click', function () {
+      tool = t.dataset.tool;
+      all.forEach(function (o) { o.setAttribute('aria-pressed', o === t ? 'true' : 'false'); });
+    });
+  });
   gridEl.addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
     var i = +b.dataset.i;
     if (i === START || i === GOAL) return;
+    if (tool === 'goal' || tool === 'start') {
+      walls.delete(i);
+      if (tool === 'goal') GOAL = i; else START = i;
+      reset();
+      draw();
+      return;
+    }
     if (walls.has(i)) walls.delete(i); else walls.add(i);
     draw();
   });
@@ -219,7 +234,7 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
         c.style.color = 'rgba(230,236,247,' + (0.25 + 0.6 * t).toFixed(2) + ')';
       }
       c.textContent = glyph;
-      c.setAttribute('aria-label', i === GOAL ? 'Goal' : i === START ? 'Start' : wall ? 'Wall, click to remove' : 'Open cell, click to add a wall');
+      c.setAttribute('aria-label', i === GOAL ? 'Goal' : i === START ? 'Start' : wall ? 'Wall' : 'Open cell');
     }
     epEl.textContent = episodes;
     epsEl.textContent = eps().toFixed(2);
