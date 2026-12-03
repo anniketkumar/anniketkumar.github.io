@@ -257,3 +257,21 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   draw();
   setInterval(tick, 60);
 })();
+
+// ---------- simple / full mode ----------
+(function () {
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll('[data-set-mode]');
+  function sync() {
+    var m = root.getAttribute('data-mode') || 'full';
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.setMode === m ? 'true' : 'false'); });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      root.setAttribute('data-mode', b.dataset.setMode);
+      try { localStorage.setItem('mode', b.dataset.setMode); } catch (e) {}
+      sync();
+    });
+  });
+  sync();
+})();

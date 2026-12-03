@@ -15,6 +15,14 @@
 
   <meta name="theme-color" content="#030818">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // Apply the saved display mode before the page paints (full is the default)
+    (function () {
+      var m = 'full';
+      try { m = localStorage.getItem('mode') || 'full'; } catch (e) {}
+      document.documentElement.setAttribute('data-mode', m === 'simple' ? 'simple' : 'full');
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +44,10 @@
         <a href="#playground">04 playground</a>
         <a href="#contact">05 contact</a>
       </nav>
+      <div class="mode-switch mono" role="group" aria-label="Display mode">
+        <button type="button" data-set-mode="simple">simple</button>
+        <button type="button" data-set-mode="full">full</button>
+      </div>
     </div>
   </header>
 

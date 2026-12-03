@@ -407,6 +407,29 @@ button { font: inherit; cursor: pointer; }
 .term-in input:focus { outline: none; }
 .term:focus-within { border-color: var(--sky); }
 
+/* ---------- simple / full mode ---------- */
+.mode-switch {
+  display: flex;
+  background: rgba(10, 16, 32, 0.6);
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  padding: 3px;
+  font-size: 12px;
+}
+.mode-switch button {
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dim);
+}
+.mode-switch button[aria-pressed="true"] { background: linear-gradient(135deg, #1e3a8a, #312e81); color: #fff; }
+
+[data-mode="simple"] .full-only { display: none !important; }
+[data-mode="simple"] .sky::after { animation: none; opacity: 0.4; }
+[data-mode="simple"] .glass { box-shadow: none; }
+
 /* ---------- phones ---------- */
 @media (max-width: 640px) {
   .wrap, .nav-inner { padding-left: 18px; padding-right: 18px; }
