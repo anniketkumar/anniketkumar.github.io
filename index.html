@@ -217,15 +217,35 @@
     <section class="section" id="research">
       <h2 class="section-head"><span class="num mono">02</span><span class="shine">Research</span></h2>
       <div class="two">
-        <!-- To add a figure, put this at the top of the article:
+        <!-- The figures below are schematics. To use a real plot, replace a <figure> with:
              <img class="fig" src="images/your-figure.png" alt="What the figure shows"> -->
         <article class="research glass">
+          <figure class="fig-box">
+            <svg viewBox="0 0 320 110" role="img" aria-label="Schematic: residual harm falls as defence strength grows, then flattens onto a floor above zero">
+              <path d="M10 100H310M10 100V8" stroke="#2a3758" stroke-width="1"/>
+              <path d="M14 18 C 70 40, 110 66, 160 74 S 260 80, 306 80" fill="none" stroke="#3d9bff" stroke-width="2.5"/>
+              <path d="M10 80H310" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="5 5"/>
+              <text x="306" y="73" fill="#c4b5fd" font-size="10" text-anchor="end" font-family="JetBrains Mono, monospace">floor</text>
+              <text x="160" y="108" fill="#8a97b2" font-size="9" text-anchor="middle" font-family="JetBrains Mono, monospace">defence strength →</text>
+            </svg>
+            <figcaption class="mono">schematic · residual harm vs defence strength</figcaption>
+          </figure>
           <p class="mono kicker">LLM safety · evaluation <span class="pill">ongoing · paper in prep</span></p>
           <h3>How much harm survives a jailbreak defence?</h3>
           <p>A Python framework that quantifies jailbreak-defence effectiveness across 8 attack families and 13 harm domains, with residual-harm estimation, bootstrap confidence intervals and judge-error correction.</p>
           <p class="mono dim small">Research Intern · CCDS, NTU · Prof. Anupam Chattopadhyay · Oct 2026 –</p>
         </article>
         <article class="research glass">
+          <figure class="fig-box">
+            <svg viewBox="0 0 320 110" role="img" aria-label="Schematic: a target distribution and a learned tractable substitute that closely overlaps it">
+              <path d="M10 100H310" stroke="#2a3758" stroke-width="1"/>
+              <path d="M10 100 C 60 100, 90 20, 130 20 S 210 96, 310 98" fill="none" stroke="#8a97b2" stroke-width="2"/>
+              <path d="M10 100 C 64 100, 92 26, 134 24 S 214 94, 310 98" fill="none" stroke="#3d9bff" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <text x="300" y="20" fill="#8a97b2" font-size="10" text-anchor="end" font-family="JetBrains Mono, monospace">lognormal target</text>
+              <text x="300" y="34" fill="#3d9bff" font-size="10" text-anchor="end" font-family="JetBrains Mono, monospace">tractable substitute</text>
+            </svg>
+            <figcaption class="mono">schematic · lognormal shadowing vs learned substitute</figcaption>
+          </figure>
           <p class="mono kicker">DL · wireless channels <span class="pill">preliminary results</span></p>
           <h3>Making intractable channel models tractable.</h3>
           <p>A network trained on a KL-divergence objective maps intractable lognormal shadowing onto tractable distributions; Tweedie substitutes show 3–9× lower KL divergence so far.</p>
