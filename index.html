@@ -96,6 +96,39 @@
           <p class="panel-note mono">brighter = more likely someone is there · the drone also picks its altitude</p>
         </div>
       </article>
+
+      <article class="feature glass">
+        <div class="feature-text">
+          <p class="tags mono"><span>RL</span><span>self-play</span><span>search</span></p>
+          <h3>Othello Zero</h3>
+          <p class="hook">Zero human games. It learned 6×6 Othello by playing itself.</p>
+          <p>An AlphaZero-style agent built from scratch in PyTorch: MCTS guided by a policy/value network, trained on a CPU. It beats a 4-ply alpha-beta heuristic in 86 games out of 100, and on 4×4, which can be solved exactly, its moves are optimal 98% of the time with search but only about 64% from the raw policy.</p>
+          <div class="stats">
+            <div><b>86 / 100</b><span class="mono">wins vs 4-ply heuristic</span></div>
+            <div><b>98%</b><span class="mono">optimal moves on solved 4×4</span></div>
+          </div>
+          <p class="stack mono"><span>PyTorch</span><span>MCTS</span><span>NumPy</span></p>
+          <p class="links"><a href="https://github.com/anniketkumar/othello-zero" target="_blank" rel="noopener">Source ↗</a></p>
+        </div>
+        <div class="feature-visual panel full-only">
+          <p class="panel-label mono">how much does search matter? · real results</p>
+          <div class="othello">
+            <svg class="board" viewBox="0 0 216 216" role="img" aria-label="A 6 by 6 Othello position"></svg>
+            <div class="search-demo">
+              <p class="mono small dim">simulations per move</p>
+              <div class="seg mono" role="group" aria-label="Simulations per move">
+                <button type="button" data-sims="0" data-wins="61">0</button>
+                <button type="button" data-sims="10" data-wins="69">10</button>
+                <button type="button" data-sims="50" data-wins="83" aria-pressed="true">50</button>
+                <button type="button" data-sims="200" data-wins="94">200</button>
+              </div>
+              <p><span class="big" id="sim-wins">83</span><span class="mono small dim"> / 100 wins vs 4-ply</span></p>
+              <div class="bar"><div class="bar-fill" id="sim-bar" style="width: 83%"></div></div>
+            </div>
+          </div>
+          <p class="panel-note mono">same network every time · 0 = raw policy, no search</p>
+        </div>
+      </article>
     </section>
   </main>
 

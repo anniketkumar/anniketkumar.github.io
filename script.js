@@ -21,3 +21,35 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     }
   }
 })();
+
+// ---------- Othello Zero: board drawing and the search-budget picker ----------
+(function () {
+  var board = document.querySelector('.board');
+  if (board) {
+    var ns = 'http://www.w3.org/2000/svg', html = '<rect width="216" height="216" fill="#0b3b4f"/>';
+    for (var i = 1; i < 6; i++) {
+      html += '<path d="M' + i * 36 + ' 0V216M0 ' + i * 36 + 'H216" stroke="rgba(147,197,253,0.25)"/>';
+    }
+    var black = [[1, 1], [2, 2], [2, 3], [3, 2], [3, 3], [4, 2], [1, 3], [2, 4]];
+    var white = [[3, 4], [4, 3], [4, 4], [2, 1], [1, 2], [5, 3]];
+    function discs(list, fill) {
+      list.forEach(function (p) {
+        html += '<circle cx="' + (p[1] * 36 + 18) + '" cy="' + (p[0] * 36 + 18) + '" r="13" fill="' + fill + '" stroke="rgba(147,197,253,0.5)"/>';
+      });
+    }
+    discs(black, '#0b1020');
+    discs(white, '#e6ecf7');
+    board.innerHTML = html;
+  }
+
+  var buttons = document.querySelectorAll('[data-sims]');
+  var wins = document.getElementById('sim-wins');
+  var bar = document.getElementById('sim-bar');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      buttons.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      wins.textContent = b.dataset.wins;
+      bar.style.width = b.dataset.wins + '%';
+    });
+  });
+})();
