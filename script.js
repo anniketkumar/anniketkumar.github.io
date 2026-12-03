@@ -125,6 +125,7 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   var ALPHA = 0.5, GAMMA = 0.95;
   var walls = new Set([3, 13, 23, 33, 26, 36, 46, 56, 18, 17]);
   var cliff = new Set();
+  var algo = 'q', nextA = null;
   var Q, pos, len, episodes, lens;
   var running = !reduceMotion, fast = false, visible = false;
 
@@ -139,6 +140,7 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     Q = [];
     for (var i = 0; i < W * H; i++) Q.push([0, 0, 0, 0]);
     pos = START; len = 0; episodes = 0; lens = [];
+    nextA = null;
   }
   function eps() { return Math.max(0.05, 1 - episodes / 120); }
   function maxQ(q) { return Math.max(q[0], q[1], q[2], q[3]); }
@@ -157,15 +159,18 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   function endEpisode(reached) {
     if (reached) { lens.push(len); if (lens.length > 10) lens.shift(); }
     episodes++; pos = START; len = 0;
+    nextA = null;
   }
   function step() {
     var s = pos, a = choose(s);
+    if (algo === 'sarsa' && nextA !== null) a = nextA;
     var n = move(s, a), r, done = false;
     if (n < 0) { n = s; r = -0.3; }
     else if (n === GOAL) { r = 1; done = true; }
     else { r = -0.04; }
     if (cliff.has(n)) { r = -1; n = START; }
     var target = done ? r : r + GAMMA * maxQ(Q[n]);
+    if (algo === 'sarsa' && !done) { nextA = choose(n); target = r + GAMMA * Q[n][nextA]; }
     Q[s][a] += ALPHA * (target - Q[s][a]);
     len++;
     if (done || len > 300) endEpisode(done);
@@ -257,6 +262,16 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       START = cfg.start; GOAL = cfg.goal;
       walls = new Set(cfg.walls); cliff = new Set(cfg.cliff);
       all.forEach(function (o) { o.setAttribute('aria-pressed', o === p ? 'true' : 'false'); });
+      reset();
+      draw();
+    });
+  });
+
+  // Q-learning (off-policy) vs SARSA (on-policy); on the cliff they pick different routes
+  document.querySelectorAll('[data-algo]').forEach(function (b, _, all) {
+    b.addEventListener('click', function () {
+      algo = b.dataset.algo;
+      all.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
       reset();
       draw();
     });

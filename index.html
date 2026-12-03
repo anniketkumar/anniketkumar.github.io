@@ -294,6 +294,14 @@
             </div>
             <p class="mono dim small">stepping into the cliff costs −1 and sends you back to the start</p>
           </div>
+          <div class="opt">
+            <span class="mono dim small">algorithm</span>
+            <div class="seg mono" role="group" aria-label="Algorithm">
+              <button type="button" data-algo="q" aria-pressed="true">Q-learning</button>
+              <button type="button" data-algo="sarsa">SARSA</button>
+            </div>
+            <p class="mono dim small">tip: on the cliff, Q-learning hugs the edge and SARSA takes the safe road</p>
+          </div>
           <p class="mono dim small">step −0.04 · wall bump −0.3 · goal +1 · ε decays to 0.05</p>
         </div>
       </div>
