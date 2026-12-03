@@ -113,3 +113,147 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     out.scrollTop = out.scrollHeight;
   });
 })();
+
+// ---------- Q-learning playground ----------
+// Tabular Q-learning on a 10x6 gridworld. Runs only while the section is on screen.
+(function () {
+  var gridEl = document.getElementById('qgrid');
+  if (!gridEl) return;
+
+  var W = 10, H = 6, START = 50, GOAL = 9;
+  var DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], ARROW = ['↑', '→', '↓', '←'];
+  var ALPHA = 0.5, GAMMA = 0.95;
+  var walls = new Set([3, 13, 23, 33, 26, 36, 46, 56, 18, 17]);
+  var Q, pos, len, episodes, lens;
+  var running = !reduceMotion, fast = false, visible = false;
+
+  var runBtn = document.getElementById('q-run');
+  var speedBtn = document.getElementById('q-speed');
+  var resetBtn = document.getElementById('q-reset');
+  var epEl = document.getElementById('q-ep');
+  var epsEl = document.getElementById('q-eps');
+  var lenEl = document.getElementById('q-len');
+
+  function reset() {
+    Q = [];
+    for (var i = 0; i < W * H; i++) Q.push([0, 0, 0, 0]);
+    pos = START; len = 0; episodes = 0; lens = [];
+  }
+  function eps() { return Math.max(0.05, 1 - episodes / 120); }
+  function maxQ(q) { return Math.max(q[0], q[1], q[2], q[3]); }
+  function best(q) {
+    var m = maxQ(q), c = [];
+    for (var a = 0; a < 4; a++) if (q[a] === m) c.push(a);
+    return c[Math.floor(Math.random() * c.length)];
+  }
+  function move(s, a) {
+    var x = s % W + DX[a], y = Math.floor(s / W) + DY[a];
+    if (x < 0 || y < 0 || x >= W || y >= H) return -1;
+    var n = y * W + x;
+    return walls.has(n) ? -1 : n;
+  }
+  function step() {
+    var s = pos, q = Q[s];
+    var a = Math.random() < eps() ? Math.floor(Math.random() * 4) : best(q);
+    var n = move(s, a), r, done = false;
+    if (n < 0) { n = s; r = -0.3; }
+    else if (n === GOAL) { r = 1; done = true; }
+    else { r = -0.04; }
+    var target = done ? r : r + GAMMA * maxQ(Q[n]);
+    q[a] += ALPHA * (target - q[a]);
+    len++;
+    if (done || len > 300) {
+      if (done) { lens.push(len); if (lens.length > 10) lens.shift(); }
+      episodes++; pos = START; len = 0;
+    } else {
+      pos = n;
+    }
+  }
+  function greedyPath() {
+    var p = new Set(), s = START;
+    for (var i = 0; i < 40 && s !== GOAL; i++) {
+      var q = Q[s];
+      if (maxQ(q) === 0 && Math.min(q[0], q[1], q[2], q[3]) === 0) break;
+      var n = move(s, q.indexOf(maxQ(q)));
+      if (n < 0 || p.has(n)) break;
+      p.add(n); s = n;
+    }
+    return p;
+  }
+
+  // build the cells once
+  var cells = [];
+  for (var i = 0; i < W * H; i++) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.i = i;
+    gridEl.appendChild(b);
+    cells.push(b);
+  }
+  gridEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    var i = +b.dataset.i;
+    if (i === START || i === GOAL) return;
+    if (walls.has(i)) walls.delete(i); else walls.add(i);
+    draw();
+  });
+
+  function draw() {
+    var V = Q.map(maxQ);
+    var lo = Math.min.apply(null, V), hi = Math.max.apply(null, V), span = hi - lo || 1;
+    var path = greedyPath();
+    for (var i = 0; i < W * H; i++) {
+      var c = cells[i], wall = walls.has(i), t = (V[i] - lo) / span, glyph = '';
+      c.className = '';
+      c.style.background = '';
+      c.style.color = '';
+      if (wall) c.classList.add('wall');
+      else c.style.background = 'rgba(61,155,255,' + (0.05 + 0.6 * t * t).toFixed(3) + ')';
+      if (path.has(i)) c.classList.add('path');
+      if (i === GOAL) { glyph = '★'; c.classList.add('goal'); }
+      else if (i === pos) { glyph = '●'; c.classList.add('agent'); }
+      else if (i === START) { glyph = 'S'; c.classList.add('start'); }
+      else if (!wall && V[i] !== 0) {
+        glyph = ARROW[Q[i].indexOf(V[i])];
+        c.style.color = 'rgba(230,236,247,' + (0.25 + 0.6 * t).toFixed(2) + ')';
+      }
+      c.textContent = glyph;
+      c.setAttribute('aria-label', i === GOAL ? 'Goal' : i === START ? 'Start' : wall ? 'Wall, click to remove' : 'Open cell, click to add a wall');
+    }
+    epEl.textContent = episodes;
+    epsEl.textContent = eps().toFixed(2);
+    lenEl.textContent = lens.length ? Math.round(lens.reduce(function (a, b) { return a + b; }, 0) / lens.length) : '—';
+  }
+
+  function tick() {
+    if (running && visible && document.documentElement.getAttribute('data-mode') !== 'simple') {
+      var k = fast ? 60 : 4;
+      for (var i = 0; i < k; i++) step();
+      draw();
+    }
+  }
+
+  runBtn.textContent = running ? 'pause' : 'play';
+  runBtn.addEventListener('click', function () {
+    running = !running;
+    runBtn.textContent = running ? 'pause' : 'play';
+  });
+  speedBtn.addEventListener('click', function () {
+    fast = !fast;
+    speedBtn.textContent = fast ? 'speed: 15×' : 'speed: 1×';
+  });
+  resetBtn.addEventListener('click', function () { reset(); draw(); });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+    }).observe(gridEl);
+  } else {
+    visible = true;
+  }
+
+  reset();
+  draw();
+  setInterval(tick, 60);
+})();

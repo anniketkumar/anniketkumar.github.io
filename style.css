@@ -351,6 +351,35 @@ button { font: inherit; cursor: pointer; }
 .edu p { font-size: 14px; color: var(--muted); }
 .edu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; width: 100%; }
 
+/* ---------- Q-learning playground ---------- */
+.play { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.grid-wrap { flex: 3 1 520px; min-width: 0; padding: 18px; }
+.qgrid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.qgrid button {
+  aspect-ratio: 1;
+  min-height: 30px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(147, 197, 253, 0.12);
+  background: rgba(61, 155, 255, 0.05);
+  color: rgba(230, 236, 247, 0.6);
+  font-size: clamp(11px, 1.6vw, 18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qgrid .wall { background: repeating-linear-gradient(45deg, #16213d 0 6px, #0d1630 6px 12px); }
+.qgrid .path { border: 1.5px solid rgba(196, 181, 253, 0.95); }
+.qgrid .goal { border: 1.5px solid var(--green); color: var(--green); }
+.qgrid .agent { color: #fff; text-shadow: 0 0 10px var(--sky); }
+.qgrid .start { color: var(--dim); }
+.play-side { flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.play-side > p:first-child { font-size: 15px; line-height: 1.7; color: var(--muted); }
+.stats.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.stats.three b { font-size: 26px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; }
+.controls .btn { font-size: 13px; padding: 10px 16px; }
+
 /* ---------- contact ---------- */
 .contact { flex-direction: row; flex-wrap: wrap; gap: 48px; align-items: flex-start; border-top: 1px solid var(--line); padding-top: 56px; }
 .contact-text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }

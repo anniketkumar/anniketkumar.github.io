@@ -33,6 +33,7 @@
         <a href="#work">01 work</a>
         <a href="#research">02 research</a>
         <a href="#experience">03 experience</a>
+        <a href="#playground">04 playground</a>
         <a href="#contact">05 contact</a>
       </nav>
     </div>
@@ -242,6 +243,30 @@
           <hr>
           <p class="mono dim small">Python · PyTorch · TensorFlow · OpenCV · Hugging Face · scikit-learn</p>
         </aside>
+      </div>
+    </section>
+
+    <!-- ======================= PLAYGROUND ======================= -->
+    <section class="section full-only" id="playground">
+      <h2 class="section-head"><span class="num mono">04</span><span class="shine">Watch a policy learn</span></h2>
+      <div class="play">
+        <div class="panel grid-wrap">
+          <div class="qgrid" id="qgrid" role="grid" aria-label="Gridworld. Click a cell to add or remove a wall."></div>
+        </div>
+        <div class="play-side">
+          <p>A tabular Q-learning agent, learning from scratch in your browser right now. Brighter cells are states it values more, arrows are its current greedy policy, and the violet trail is the route it would take. Click any cell to add or remove a wall and watch it re-plan.</p>
+          <div class="stats three">
+            <div><b id="q-ep">0</b><span class="mono">episodes</span></div>
+            <div><b id="q-eps">1.00</b><span class="mono">ε (explore)</span></div>
+            <div><b class="violet" id="q-len">—</b><span class="mono">steps to goal</span></div>
+          </div>
+          <div class="controls mono">
+            <button type="button" class="btn btn-primary" id="q-run">pause</button>
+            <button type="button" class="btn" id="q-speed">speed: 1×</button>
+            <button type="button" class="btn" id="q-reset">reset Q-table</button>
+          </div>
+          <p class="mono dim small">α 0.5 · γ 0.95 · step −0.04 · wall bump −0.3 · goal +1 · ε decays to 0.05</p>
+        </div>
       </div>
     </section>
 
