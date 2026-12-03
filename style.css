@@ -292,6 +292,23 @@ button { font: inherit; cursor: pointer; }
 .bar { height: 8px; border-radius: 4px; background: rgba(147, 197, 253, 0.15); overflow: hidden; }
 .bar-fill { height: 100%; background: linear-gradient(90deg, var(--blue-2), var(--violet)); transition: width 0.4s ease; }
 
+.leak { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+.leak > div:last-child { display: flex; flex-direction: column; gap: 10px; }
+.blank {
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #7a7f8c;
+  color: #1a1d24;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.verdict { font-size: 26px; font-weight: 600; color: #ff8a5c; }
+.verdict.real { color: var(--green); }
+
 /* ---------- phones ---------- */
 @media (max-width: 640px) {
   .wrap, .nav-inner { padding-left: 18px; padding-right: 18px; }

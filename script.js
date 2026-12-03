@@ -53,3 +53,18 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     });
   });
 })();
+
+// ---------- Image Signal: the file-format leak demo ----------
+(function () {
+  var buttons = document.querySelectorAll('[data-fmt]');
+  var verdict = document.getElementById('verdict');
+  if (!verdict) return;
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      buttons.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      var png = b.dataset.fmt === 'png';
+      verdict.textContent = png ? 'AI-generated' : 'real photo';
+      verdict.classList.toggle('real', !png);
+    });
+  });
+})();

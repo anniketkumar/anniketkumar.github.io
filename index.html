@@ -129,6 +129,37 @@
           <p class="panel-note mono">same network every time · 0 = raw policy, no search</p>
         </div>
       </article>
+
+      <article class="feature glass">
+        <div class="feature-text">
+          <p class="tags mono"><span>CV</span><span>evaluation</span></p>
+          <h3>Image Signal</h3>
+          <p class="hook">The benchmark was grading the file format, not the image.</p>
+          <p>Standard AI-image benchmarks leak their labels through the container: PNG vs JPEG alone scores 100% on zero pixels. I built a decode pipeline that closes 12 of 13 metadata leaks, and a robustness harness that exposes a 0.54–0.89 TPR@1%FPR spread across 7 generators.</p>
+          <div class="stats">
+            <div><b>12 / 13</b><span class="mono">metadata leaks closed</span></div>
+            <div><b>7</b><span class="mono">generators stress-tested</span></div>
+          </div>
+          <p class="stack mono"><span>Python</span><span>PyTorch</span></p>
+          <p class="links"><a href="https://github.com/anniketkumar/aigc-detect" target="_blank" rel="noopener">Source ↗</a></p>
+        </div>
+        <div class="feature-visual panel full-only">
+          <p class="panel-label mono">try it · same blank image, different container</p>
+          <div class="leak">
+            <div class="blank mono">0 pixels of signal</div>
+            <div>
+              <div class="seg mono" role="group" aria-label="File format">
+                <button type="button" data-fmt="png" aria-pressed="true">.png</button>
+                <button type="button" data-fmt="jpeg">.jpeg</button>
+              </div>
+              <p class="mono small dim">a naive detector says</p>
+              <p class="verdict" id="verdict" aria-live="polite">AI-generated</p>
+              <p class="mono small dim">confidence 1.00</p>
+            </div>
+          </div>
+          <p class="panel-note mono">it learned the file format, not the pixels</p>
+        </div>
+      </article>
     </section>
   </main>
 
