@@ -68,3 +68,48 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     });
   });
 })();
+
+// ---------- the little terminal in the contact section ----------
+(function () {
+  var form = document.getElementById('term-form');
+  var input = document.getElementById('term-cmd');
+  var out = document.getElementById('term-out');
+  if (!form) return;
+
+  var commands = {
+    help: 'commands: whoami, projects, research, now, contact, resume, clear',
+    whoami: 'cs undergrad · RL + CV · singapore (GMT+8)',
+    projects: 'altiseek · othello-zero · image-signal · maxinforl · sentinel · gnn-algorithms · dice',
+    research: 'llm safety evaluation (paper in prep) · deep learning for wireless channel models',
+    now: 'open to Summer 2027 research & internships',
+    contact: 'ANIKETKU001@e.ntu.edu.sg',
+    resume: 'opening resume.pdf ...',
+    sudo: 'nice try.'
+  };
+
+  function line(text, cls) {
+    var p = document.createElement('p');
+    if (cls) p.className = cls;
+    p.textContent = text;
+    out.appendChild(p);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var cmd = input.value.trim().toLowerCase();
+    input.value = '';
+    if (!cmd) return;
+    if (cmd === 'clear') { out.innerHTML = ''; return; }
+    var prompt = document.createElement('p');
+    prompt.innerHTML = '<b>$</b> ';
+    prompt.appendChild(document.createTextNode(cmd));
+    out.appendChild(prompt);
+    if (commands[cmd]) {
+      line(commands[cmd], 'out');
+      if (cmd === 'resume') window.open('resume.pdf', '_blank', 'noopener');
+    } else {
+      line('command not found: ' + cmd + ' (try help)', 'out dim');
+    }
+    out.scrollTop = out.scrollHeight;
+  });
+})();

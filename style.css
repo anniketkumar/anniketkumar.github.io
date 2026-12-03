@@ -351,6 +351,33 @@ button { font: inherit; cursor: pointer; }
 .edu p { font-size: 14px; color: var(--muted); }
 .edu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; width: 100%; }
 
+/* ---------- contact ---------- */
+.contact { flex-direction: row; flex-wrap: wrap; gap: 48px; align-items: flex-start; border-top: 1px solid var(--line); padding-top: 56px; }
+.contact-text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.contact-text h2 { font-size: clamp(32px, 4.5vw, 44px); font-weight: 700; line-height: 1.1; }
+.contact-text > p { color: var(--muted); }
+
+.term { flex: 1 1 420px; min-width: 0; overflow: hidden; font-size: 13px; }
+.term-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.term-bar span { width: 10px; height: 10px; border-radius: 50%; background: #2a3758; }
+.term-bar em { font-style: normal; font-size: 11px; color: #6b7894; padding-left: 8px; }
+.term-body { padding: 16px 18px 4px; line-height: 1.8; color: var(--muted); max-height: 260px; overflow-y: auto; }
+.term-body b, .term-in b { color: var(--green); font-weight: 400; }
+.term-body .out { color: var(--text); white-space: pre-wrap; }
+.term-body .out.dim { color: var(--dim); }
+.term-in { display: flex; gap: 8px; align-items: center; padding: 4px 18px 16px; }
+.term-in input {
+  flex: 1;
+  min-height: 32px;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  caret-color: var(--blue);
+}
+.term-in input:focus { outline: none; }
+.term:focus-within { border-color: var(--sky); }
+
 /* ---------- phones ---------- */
 @media (max-width: 640px) {
   .wrap, .nav-inner { padding-left: 18px; padding-right: 18px; }
