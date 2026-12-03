@@ -285,6 +285,15 @@
               <button type="button" data-tool="start">move start</button>
             </div>
           </div>
+          <div class="opt">
+            <span class="mono dim small">layout</span>
+            <div class="seg mono" role="group" aria-label="Layout">
+              <button type="button" data-preset="maze" aria-pressed="true">maze</button>
+              <button type="button" data-preset="open">open field</button>
+              <button type="button" data-preset="cliff">cliff</button>
+            </div>
+            <p class="mono dim small">stepping into the cliff costs −1 and sends you back to the start</p>
+          </div>
           <p class="mono dim small">step −0.04 · wall bump −0.3 · goal +1 · ε decays to 0.05</p>
         </div>
       </div>

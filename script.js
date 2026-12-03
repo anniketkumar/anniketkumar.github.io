@@ -124,6 +124,7 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   var DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], ARROW = ['↑', '→', '↓', '←'];
   var ALPHA = 0.5, GAMMA = 0.95;
   var walls = new Set([3, 13, 23, 33, 26, 36, 46, 56, 18, 17]);
+  var cliff = new Set();
   var Q, pos, len, episodes, lens;
   var running = !reduceMotion, fast = false, visible = false;
 
@@ -163,6 +164,7 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (n < 0) { n = s; r = -0.3; }
     else if (n === GOAL) { r = 1; done = true; }
     else { r = -0.04; }
+    if (cliff.has(n)) { r = -1; n = START; }
     var target = done ? r : r + GAMMA * maxQ(Q[n]);
     Q[s][a] += ALPHA * (target - Q[s][a]);
     len++;
@@ -205,6 +207,7 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (i === START || i === GOAL) return;
     if (tool === 'goal' || tool === 'start') {
       walls.delete(i);
+      cliff.delete(i);
       if (tool === 'goal') GOAL = i; else START = i;
       reset();
       draw();
@@ -224,6 +227,7 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       c.style.background = '';
       c.style.color = '';
       if (wall) c.classList.add('wall');
+      else if (cliff.has(i)) c.classList.add('cliff');
       else c.style.background = 'rgba(61,155,255,' + (0.05 + 0.6 * t * t).toFixed(3) + ')';
       if (path.has(i)) c.classList.add('path');
       if (i === GOAL) { glyph = '★'; c.classList.add('goal'); }
@@ -240,6 +244,23 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     epsEl.textContent = eps().toFixed(2);
     lenEl.textContent = lens.length ? Math.round(lens.reduce(function (a, b) { return a + b; }, 0) / lens.length) : '—';
   }
+
+  // ready-made layouts; the cliff one is the classic Sutton & Barto example
+  var presets = {
+    maze: { start: 50, goal: 9, walls: [3, 13, 23, 33, 26, 36, 46, 56, 18, 17], cliff: [] },
+    open: { start: 50, goal: 9, walls: [], cliff: [] },
+    cliff: { start: 50, goal: 59, walls: [], cliff: [51, 52, 53, 54, 55, 56, 57, 58] }
+  };
+  document.querySelectorAll('[data-preset]').forEach(function (p, _, all) {
+    p.addEventListener('click', function () {
+      var cfg = presets[p.dataset.preset];
+      START = cfg.start; GOAL = cfg.goal;
+      walls = new Set(cfg.walls); cliff = new Set(cfg.cliff);
+      all.forEach(function (o) { o.setAttribute('aria-pressed', o === p ? 'true' : 'false'); });
+      reset();
+      draw();
+    });
+  });
 
   function tick() {
     if (running && visible && document.documentElement.getAttribute('data-mode') !== 'simple') {
