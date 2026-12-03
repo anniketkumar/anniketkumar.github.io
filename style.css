@@ -139,6 +139,30 @@ button { font: inherit; cursor: pointer; }
   color: #6b7894;
 }
 
+/* ---------- header ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(4, 9, 26, 0.62);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+}
+.brand { color: var(--text); font-weight: 600; }
+.brand:hover { color: var(--text); }
+.nav-links { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; flex: 1; }
+.nav-links a { color: var(--muted); padding: 6px 0; }
+.nav-links a:hover { color: var(--sky); }
+
 /* ---------- phones ---------- */
 @media (max-width: 640px) {
   .wrap, .nav-inner { padding-left: 18px; padding-right: 18px; }
