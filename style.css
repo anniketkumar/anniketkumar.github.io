@@ -339,6 +339,18 @@ button { font: inherit; cursor: pointer; }
 .research .fig { border-radius: 10px; border: 1px solid var(--line); }
 @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
 
+/* ---------- experience ---------- */
+.exp { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+.timeline { flex: 2 1 480px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.timeline li { display: flex; gap: 24px; }
+.when { width: 120px; flex-shrink: 0; font-size: 13px; color: var(--dim); padding-top: 2px; }
+.timeline h3 { font-size: 16px; font-weight: 500; }
+.timeline p { font-size: 14px; color: var(--muted); }
+.edu { flex: 1 1 300px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.edu h3 { font-size: 16px; font-weight: 500; }
+.edu p { font-size: 14px; color: var(--muted); }
+.edu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; width: 100%; }
+
 /* ---------- phones ---------- */
 @media (max-width: 640px) {
   .wrap, .nav-inner { padding-left: 18px; padding-right: 18px; }
