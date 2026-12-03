@@ -331,6 +331,14 @@ button { font: inherit; cursor: pointer; }
 @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
 
+/* ---------- research ---------- */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.research { padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+.research h3 { font-size: 21px; font-weight: 600; line-height: 1.35; }
+.research > p { font-size: 14px; line-height: 1.7; color: var(--muted); }
+.research .fig { border-radius: 10px; border: 1px solid var(--line); }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+
 /* ---------- phones ---------- */
 @media (max-width: 640px) {
   .wrap, .nav-inner { padding-left: 18px; padding-right: 18px; }
