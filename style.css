@@ -309,6 +309,28 @@ button { font: inherit; cursor: pointer; }
 .verdict { font-size: 26px; font-weight: 600; color: #ff8a5c; }
 .verdict.real { color: var(--green); }
 
+/* ---------- project grid ---------- */
+.sub { font-size: 13px; font-weight: 400; color: var(--dim); padding-top: 12px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--text);
+  border-radius: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.card:hover { color: var(--text); transform: translateY(-3px); border-color: var(--sky); }
+.card h4 { font-size: 18px; font-weight: 600; }
+.card p { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.card .small { font-size: 12px; }
+.kicker { font-size: 12px !important; color: var(--soft) !important; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.pill { font-size: 11px; color: var(--amber); border: 1px solid #5a4118; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.card-more { border: 1px dashed rgba(147, 197, 253, 0.3); border-radius: 14px; background: rgba(61, 155, 255, 0.04); justify-content: center; }
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+
 /* ---------- phones ---------- */
 @media (max-width: 640px) {
   .wrap, .nav-inner { padding-left: 18px; padding-right: 18px; }
