@@ -302,6 +302,10 @@
             </div>
             <p class="mono dim small">tip: on the cliff, Q-learning hugs the edge and SARSA takes the safe road</p>
           </div>
+          <div class="opt sliders mono small">
+            <label>α learning rate <output id="q-alpha-v">0.50</output><input id="q-alpha" type="range" min="0.05" max="1" step="0.05" value="0.5"></label>
+            <label>γ discount <output id="q-gamma-v">0.95</output><input id="q-gamma" type="range" min="0.5" max="0.99" step="0.01" value="0.95"></label>
+          </div>
           <p class="mono dim small">step −0.04 · wall bump −0.3 · goal +1 · ε decays to 0.05</p>
         </div>
       </div>

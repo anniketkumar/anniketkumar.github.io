@@ -382,6 +382,10 @@ button { font: inherit; cursor: pointer; }
 .opt { display: flex; flex-direction: column; gap: 6px; }
 .opt .seg button { min-height: 38px; font-size: 12px; }
 .qgrid .cliff { background: repeating-linear-gradient(-45deg, rgba(255, 110, 90, 0.35) 0 5px, rgba(120, 30, 40, 0.35) 5px 10px); }
+.sliders { flex-direction: row; flex-wrap: wrap; gap: 14px 24px; color: var(--muted); }
+.sliders label { display: flex; flex-direction: column; gap: 4px; flex: 1 1 160px; }
+.sliders output { color: var(--text); }
+.sliders input { accent-color: var(--blue-2); width: 100%; }
 
 /* ---------- contact ---------- */
 .contact { flex-direction: row; flex-wrap: wrap; gap: 48px; align-items: flex-start; border-top: 1px solid var(--line); padding-top: 56px; }

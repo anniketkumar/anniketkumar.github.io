@@ -277,6 +277,18 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     });
   });
 
+  // learning rate and discount sliders
+  function slider(id, outId, set) {
+    var el = document.getElementById(id), out = document.getElementById(outId);
+    el.addEventListener('input', function () {
+      var v = parseFloat(el.value);
+      set(v);
+      out.textContent = v.toFixed(2);
+    });
+  }
+  slider('q-alpha', 'q-alpha-v', function (v) { ALPHA = v; });
+  slider('q-gamma', 'q-gamma-v', function (v) { GAMMA = v; });
+
   function tick() {
     if (running && visible && document.documentElement.getAttribute('data-mode') !== 'simple') {
       var k = fast ? 60 : 4;
