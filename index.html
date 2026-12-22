@@ -13,63 +13,59 @@
   <meta property="og:image" content="https://anniketkumar.github.io/images/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <meta name="theme-color" content="#030818">
+  <meta name="theme-color" content="#050b14">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="pond.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to content</a>
-  <div class="sky" aria-hidden="true"></div>
 
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="#top">Aniket Kumar Pradhan</a>
       <nav class="nav-links mono" aria-label="Sections">
-        <a href="#work">01 work</a>
-        <a href="#research">02 research</a>
-        <a href="#experience">03 experience</a>
-        <a href="#contact">04 contact</a>
+        <a href="#work">work</a>
+        <a href="#research">research</a>
+        <a href="#experience">experience</a>
+        <a href="#contact">contact</a>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="wrap">
-
-    <!-- ======================= HERO ======================= -->
-    <section class="hero" aria-label="Introduction">
-      <div class="hero-text">
-        <p class="status mono"><span class="dot"></span>open to Summer 2027 research &amp; internships</p>
-        <h1 class="shine hero-name">Aniket Kumar <br>Pradhan<span class="hero-dot">.</span></h1>
-        <p class="hero-line">CS at NTU Singapore. I build reinforcement learning and computer vision projects, and do research on LLM safety evaluation and deep learning for wireless channel models.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#work">Selected work ↓</a>
-          <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
-          <a class="btn" href="#contact">Contact</a>
-        </div>
-        <p class="socials mono">
-          <a href="https://github.com/anniketkumar" target="_blank" rel="noopener">github</a>
-          <a href="https://www.linkedin.com/in/aniket-kumar-pradhan" target="_blank" rel="noopener">linkedin</a>
-          <a href="mailto:ANIKETKU001@e.ntu.edu.sg">email</a>
-        </p>
+  <!-- ======================= POND ======================= -->
+  <!-- The koi, the water and the detector boxes are drawn by pond.js -->
+  <section class="pond-hero" id="top" aria-label="Introduction">
+    <canvas id="koi-gl" aria-hidden="true"></canvas>
+    <canvas id="koi-top" aria-label="A koi pond. Move over the water to make ripples, click to feed the koi."></canvas>
+    <div class="pond-fade" aria-hidden="true"></div>
+    <div class="pond-text wrap">
+      <h1 class="hero-name">Aniket Kumar Pradhan</h1>
+      <p class="hero-line">Reinforcement learning and computer vision. CS at NTU Singapore.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#work">Selected work ↓</a>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn" href="#contact">Contact</a>
       </div>
-      <!-- The photo is 4:3, so the boxes below are % of the photo itself:
-           data-box="left top width height". Redo them if you change the photo. -->
-      <figure class="hero-photo">
-        <img src="images/hero.jpg" alt="Aniket standing in front of The Hive at NTU" width="1280" height="960">
-        <div class="scan" aria-hidden="true"></div>
-        <div class="det" style="left: 23.3%; top: 9%; width: 59.5%; height: 73.3%;" aria-hidden="true"><span>the hive 0.96</span></div>
-        <div class="det det-me" style="left: 36.4%; top: 53.3%; width: 26.6%; height: 46.7%;" aria-hidden="true"><span>aniket 0.98</span></div>
-      </figure>
-    </section>
+      <p class="socials mono">
+        <a href="https://github.com/anniketkumar" target="_blank" rel="noopener">github</a>
+        <a href="https://www.linkedin.com/in/aniket-kumar-pradhan" target="_blank" rel="noopener">linkedin</a>
+        <a href="mailto:ANIKETKU001@e.ntu.edu.sg">email</a>
+        <span>open to Summer 2027</span>
+      </p>
+    </div>
+  </section>
+
+  <main class="wrap">
 
     <!-- ======================= WORK ======================= -->
     <section class="section" id="work">
-      <h2 class="section-head"><span class="num mono">01</span><span class="shine">Selected work</span></h2>
+      <h2 class="section-head"><span class="shine">Selected work</span></h2>
 
       <article class="feature glass">
         <div class="feature-text">
@@ -88,9 +84,9 @@
         <div class="feature-visual panel">
           <p class="panel-label mono">illustration · the search loop</p>
           <svg class="belief" viewBox="0 0 360 240" role="img" aria-label="Illustration: a sea grid shaded by the drone's belief of where a person is, with the drone's path heading toward the brightest area">
-            <rect width="360" height="240" fill="#041029"/>
+            <rect width="360" height="240" fill="#0b1d33"/>
             <g class="belief-cells"></g>
-            <polyline class="flight" points="15,225 75,195 135,165 195,135 225,105 255,75" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="4 4"/>
+            <polyline class="flight" points="15,225 75,195 135,165 195,135 225,105 255,75" fill="none" stroke="#f0603a" stroke-width="2" stroke-dasharray="4 4"/>
             <circle cx="255" cy="75" r="7" fill="#e6ecf7"/>
           </svg>
           <p class="panel-note mono">brighter = more likely someone is there · the drone also picks its altitude</p>
@@ -202,7 +198,7 @@
 
     <!-- ======================= RESEARCH ======================= -->
     <section class="section" id="research">
-      <h2 class="section-head"><span class="num mono">02</span><span class="shine">Research</span></h2>
+      <h2 class="section-head"><span class="shine">Research</span></h2>
       <div class="two">
         <!-- The figures below are schematics. To use a real plot, replace a <figure> with:
              <img class="fig" src="images/your-figure.png" alt="What the figure shows"> -->
@@ -210,9 +206,9 @@
           <figure class="fig-box">
             <svg viewBox="0 0 320 110" role="img" aria-label="Schematic: residual harm falls as defence strength grows, then flattens onto a floor above zero">
               <path d="M10 100H310M10 100V8" stroke="#2a3758" stroke-width="1"/>
-              <path d="M14 18 C 70 40, 110 66, 160 74 S 260 80, 306 80" fill="none" stroke="#3d9bff" stroke-width="2.5"/>
-              <path d="M10 80H310" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="5 5"/>
-              <text x="306" y="73" fill="#c4b5fd" font-size="10" text-anchor="end" font-family="JetBrains Mono, monospace">floor</text>
+              <path d="M14 18 C 70 40, 110 66, 160 74 S 260 80, 306 80" fill="none" stroke="#9fd3f5" stroke-width="2.5"/>
+              <path d="M10 80H310" stroke="#f0603a" stroke-width="1.5" stroke-dasharray="5 5"/>
+              <text x="306" y="73" fill="#f0603a" font-size="10" text-anchor="end" font-family="JetBrains Mono, monospace">floor</text>
               <text x="160" y="108" fill="#8a97b2" font-size="9" text-anchor="middle" font-family="JetBrains Mono, monospace">defence strength →</text>
             </svg>
             <figcaption class="mono">schematic · residual harm vs defence strength</figcaption>
@@ -227,9 +223,9 @@
             <svg viewBox="0 0 320 110" role="img" aria-label="Schematic: a target distribution and a learned tractable substitute that closely overlaps it">
               <path d="M10 100H310" stroke="#2a3758" stroke-width="1"/>
               <path d="M10 100 C 60 100, 90 20, 130 20 S 210 96, 310 98" fill="none" stroke="#8a97b2" stroke-width="2"/>
-              <path d="M10 100 C 64 100, 92 26, 134 24 S 214 94, 310 98" fill="none" stroke="#3d9bff" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <path d="M10 100 C 64 100, 92 26, 134 24 S 214 94, 310 98" fill="none" stroke="#9fd3f5" stroke-width="2.5" stroke-dasharray="6 4"/>
               <text x="300" y="20" fill="#8a97b2" font-size="10" text-anchor="end" font-family="JetBrains Mono, monospace">lognormal target</text>
-              <text x="300" y="34" fill="#3d9bff" font-size="10" text-anchor="end" font-family="JetBrains Mono, monospace">tractable substitute</text>
+              <text x="300" y="34" fill="#9fd3f5" font-size="10" text-anchor="end" font-family="JetBrains Mono, monospace">tractable substitute</text>
             </svg>
             <figcaption class="mono">schematic · lognormal shadowing vs learned substitute</figcaption>
           </figure>
@@ -243,7 +239,7 @@
 
     <!-- ======================= EXPERIENCE ======================= -->
     <section class="section" id="experience">
-      <h2 class="section-head"><span class="num mono">03</span><span class="shine">Experience &amp; education</span></h2>
+      <h2 class="section-head"><span class="shine">Experience &amp; education</span></h2>
       <div class="exp">
         <!-- Newest first. Copy an <li> to add one. -->
         <ol class="timeline">
@@ -259,8 +255,6 @@
           <p>Nanyang Technological University · Aug 2025 – present · expected May 2029</p>
           <hr>
           <p>CBSE Class XII · DPS Nacharam, Hyderabad · 96.4%</p>
-          <hr>
-          <p class="mono dim small">Python · PyTorch · TensorFlow · OpenCV · Hugging Face · scikit-learn</p>
         </aside>
       </div>
     </section>
@@ -268,7 +262,6 @@
     <!-- ======================= CONTACT ======================= -->
     <section class="section contact" id="contact">
       <div class="contact-text">
-        <span class="num mono">04</span>
         <h2 class="shine">Working on something interesting?</h2>
         <p>Email is the fastest way to reach me.</p>
         <a class="btn btn-primary" href="mailto:ANIKETKU001@e.ntu.edu.sg">ANIKETKU001@e.ntu.edu.sg</a>
@@ -295,7 +288,7 @@
 
   <footer class="footer wrap mono">
     <span>© 2026 Aniket Kumar Pradhan · anniketkumar.github.io</span>
-    <span>plain HTML, CSS &amp; JS on GitHub Pages</span>
+    <span>the koi are procedural · the ripples are a wave equation</span>
   </footer>
 </body>
 </html>

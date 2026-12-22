@@ -2,6 +2,32 @@
 
 var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// ---------- the koi pond at the top (pond.js) ----------
+(function () {
+  var gl = document.getElementById('koi-gl'), top = document.getElementById('koi-top');
+  if (!gl || !top || !window.KoiPond) return;
+  var pond = new KoiPond(gl, top, { still: reduceMotion });
+
+  // the koi steer around the name and buttons
+  function setAvoid() {
+    var r = top.getBoundingClientRect(), box = null, range = document.createRange();
+    document.querySelectorAll('.pond-text > *').forEach(function (el) {
+      range.selectNodeContents(el);
+      var b = range.getBoundingClientRect(); if (!b.width) return;
+      var x = b.left - r.left, y = b.top - r.top, x2 = x + b.width, y2 = y + b.height;
+      box = box ? { x: Math.min(box.x, x), y: Math.min(box.y, y), x2: Math.max(box.x2, x2), y2: Math.max(box.y2, y2) } : { x: x, y: y, x2: x2, y2: y2 };
+    });
+    pond.avoid = box;
+  }
+  setAvoid();
+  for (var i = 0; i < 300; i++) pond.step(1, true);
+  pond.start();
+
+  if (window.ResizeObserver) new ResizeObserver(function () { pond.resize(); setAvoid(); if (reduceMotion) pond.render(); }).observe(top);
+  if (document.fonts) document.fonts.ready.then(setAvoid);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { pond.paused = !e[0].isIntersecting; }).observe(top);
+})();
+
 // ---------- AltiSeek: shade the belief-map illustration ----------
 (function () {
   var g = document.querySelector('.belief-cells');
@@ -16,7 +42,7 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       r.setAttribute('y', y * 30);
       r.setAttribute('width', 29);
       r.setAttribute('height', 29);
-      r.setAttribute('fill', 'rgba(61,155,255,' + v.toFixed(2) + ')');
+      r.setAttribute('fill', 'rgba(159,211,245,' + (0.8 * v).toFixed(2) + ')');
       g.appendChild(r);
     }
   }
@@ -77,9 +103,10 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (!form) return;
 
   var commands = {
-    help: 'commands: whoami, projects, research, now, contact, resume, clear',
+    help: 'commands: whoami, projects, research, now, koi, contact, resume, clear',
     whoami: 'cs undergrad · RL + CV · singapore (GMT+8)',
-    projects: 'altiseek · othello-zero · image-signal · maxinforl · sentinel · gnn-algorithms · dice',
+    projects: 'shelfsense · gnn-algorithms · altiseek · othello-zero · image-signal · maxinforl · sentinel · dice',
+    koi: 'they are procedural: a spine of 14 joints each, drawn under a 2D wave equation. click the water to feed them.',
     research: 'llm safety evaluation (paper in prep) · deep learning for wireless channel models',
     now: 'open to Summer 2027 research & internships',
     contact: 'ANIKETKU001@e.ntu.edu.sg',
@@ -114,10 +141,19 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   });
 })();
 
+// ---------- ShelfSense: play the recording while it is on screen ----------
+(function () {
+  var v = document.querySelector('.shot');
+  if (!v || reduceMotion || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (e) {
+    if (e[0].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
+  }, { threshold: 0.5 }).observe(v);
+})();
+
 // ---------- reveal sections as they scroll into view ----------
 (function () {
   if (reduceMotion || !('IntersectionObserver' in window)) return;
-  var items = document.querySelectorAll('.section-head, .feature, .cards, .two, .exp, .play, .contact');
+  var items = document.querySelectorAll('.section-head, .about, .feature, .cards, .two, .exp, .g-ponds, .play, .contact');
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
