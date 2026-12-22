@@ -28,26 +28,6 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { pond.paused = !e[0].isIntersecting; }).observe(top);
 })();
 
-// ---------- AltiSeek: shade the belief-map illustration ----------
-(function () {
-  var g = document.querySelector('.belief-cells');
-  if (!g) return;
-  var ns = 'http://www.w3.org/2000/svg';
-  for (var y = 0; y < 8; y++) {
-    for (var x = 0; x < 12; x++) {
-      var d = (x - 8.5) * (x - 8.5) / 9 + (y - 2.5) * (y - 2.5) / 4;
-      var v = Math.max(0.03, 0.85 * Math.exp(-d / 2.2));
-      var r = document.createElementNS(ns, 'rect');
-      r.setAttribute('x', x * 30);
-      r.setAttribute('y', y * 30);
-      r.setAttribute('width', 29);
-      r.setAttribute('height', 29);
-      r.setAttribute('fill', 'rgba(159,211,245,' + (0.8 * v).toFixed(2) + ')');
-      g.appendChild(r);
-    }
-  }
-})();
-
 // ---------- Othello Zero: board drawing and the search-budget picker ----------
 (function () {
   var board = document.querySelector('.board');
@@ -105,7 +85,7 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   var commands = {
     help: 'commands: whoami, projects, research, now, koi, contact, resume, clear',
     whoami: 'cs undergrad · RL + CV · singapore (GMT+8)',
-    projects: 'shelfsense · gnn-algorithms · altiseek · othello-zero · image-signal · maxinforl · sentinel · dice',
+    projects: 'shelfsense · gnn-algorithms · othello-zero · image-signal · maxinforl · sentinel · dice',
     koi: 'they are procedural: a spine of 14 joints each, drawn under a 2D wave equation. click the water to feed them.',
     research: 'limits of jailbreak guardrails (arxiv.org/abs/2607.18295) · deep learning for wireless channel models',
     now: 'open to Summer 2027 research & internships',
