@@ -112,6 +112,37 @@
 
       <article class="feature glass">
         <div class="feature-text">
+          <p class="tags mono"><span>GNN</span><span>reasoning</span><span>generalisation</span></p>
+          <h3>Teaching GNNs to run algorithms</h3>
+          <p class="hook">It practised on graphs of 16 points. Then I gave it 256.</p>
+          <p>A graph neural network that learns to carry out two classic path-finding algorithms, BFS and Bellman-Ford, one step at a time. BFS holds up perfectly at 16× the training size. Bellman-Ford gets almost every point right, but one slip spoils a whole graph, so I spent the rest of the project finding out what breaks it.</p>
+          <div class="stats">
+            <div><b>100%</b><span class="mono">BFS, at 16× the size</span></div>
+            <div><b>94.9%</b><span class="mono">CLRS-30 Bellman-Ford (MPNN: 92.0%)</span></div>
+          </div>
+          <p class="stack mono"><span>PyTorch Geometric</span><span>CLRS-30</span><span>NetworkX</span></p>
+          <p class="links"><a href="https://anniketkumar.github.io/neural-algorithmic-reasoning/" target="_blank" rel="noopener">Write-up ↗</a><a href="https://github.com/anniketkumar/neural-algorithmic-reasoning" target="_blank" rel="noopener">Source ↗</a></p>
+        </div>
+        <div class="feature-visual panel">
+          <p class="panel-label mono">graphs solved with zero mistakes · real results</p>
+          <svg class="chart" viewBox="0 0 360 232" role="img" aria-label="Line chart. BFS solves 100 percent of graphs at every size from 16 to 256 points. Bellman-Ford falls from 98 percent at 16 points to 94, 78, 55 and 21 percent at 256.">
+            <path d="M40 20H336M40 107H336M40 194H336" stroke="#1b2d47"/>
+            <g fill="#8d9bb0" font-size="11" font-family="JetBrains Mono, monospace">
+              <g text-anchor="end"><text x="32" y="24">100%</text><text x="32" y="111">50</text><text x="32" y="198">0</text></g>
+              <g text-anchor="middle"><text x="54" y="214">16</text><text x="121" y="214">32</text><text x="188" y="214">64</text><text x="255" y="214">128</text><text x="322" y="214">256</text></g>
+            </g>
+            <path d="M54 20H322" stroke="#9fd3f5" stroke-width="2.5" fill="none"/>
+            <path d="M54 24.2L121 30.3L188 57.6L255 99.2L322 157.1" stroke="#f0603a" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+            <g fill="#9fd3f5"><circle cx="121" cy="20" r="3.5"/><circle cx="188" cy="20" r="3.5"/><circle cx="255" cy="20" r="3.5"/><circle cx="322" cy="20" r="3.5"/></g>
+            <g fill="#f0603a"><circle cx="54" cy="24.2" r="3.5"/><circle cx="121" cy="30.3" r="3.5"/><circle cx="188" cy="57.6" r="3.5"/><circle cx="255" cy="99.2" r="3.5"/><circle cx="322" cy="157.1" r="3.5"/></g>
+            <g font-size="12" font-family="JetBrains Mono, monospace"><text x="322" y="11" text-anchor="end" fill="#9fd3f5">BFS</text><text x="236" y="112" text-anchor="end" fill="#f0603a">Bellman-Ford</text><text x="314" y="176" text-anchor="middle" fill="#f0603a">21%</text></g>
+          </svg>
+          <p class="panel-note mono">across: points in the graph · trained on 8 to 16 only</p>
+        </div>
+      </article>
+
+      <article class="feature glass">
+        <div class="feature-text">
           <p class="tags mono"><span>CV</span><span>RL</span><span>simulation</span></p>
           <h3>AltiSeek</h3>
           <p class="hook">Fly high and you see more sea. Fly low and you see the person.</p>
@@ -213,12 +244,6 @@
           <h4>Sentinel</h4>
           <p>Guards trained with a CNN Deep Q-Network over 3,000 episodes learned 4 cooperative behaviours, from chokepoint holding to pincer interception, with no hardcoded pathfinding.</p>
           <p class="mono dim small">PyTorch · DQN</p>
-        </a>
-        <a class="card glass" href="https://github.com/anniketkumar/neural-algorithmic-reasoning" target="_blank" rel="noopener">
-          <p class="mono kicker">GNN · reasoning <span class="pill">in progress</span></p>
-          <h4>Teaching GNNs to run algorithms</h4>
-          <p>Training graph neural networks to execute BFS and Bellman-Ford step by step, then testing them on graphs up to 16× larger than they trained on.</p>
-          <p class="mono dim small">PyTorch · MPNN</p>
         </a>
         <a class="card glass" href="https://github.com/anniketkumar/DICE-Degradation-Image-Classification-Engine" target="_blank" rel="noopener">
           <p class="mono kicker">CV · image quality</p>
