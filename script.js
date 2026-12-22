@@ -107,7 +107,7 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     whoami: 'cs undergrad · RL + CV · singapore (GMT+8)',
     projects: 'shelfsense · gnn-algorithms · altiseek · othello-zero · image-signal · maxinforl · sentinel · dice',
     koi: 'they are procedural: a spine of 14 joints each, drawn under a 2D wave equation. click the water to feed them.',
-    research: 'llm safety evaluation (paper in prep) · deep learning for wireless channel models',
+    research: 'limits of jailbreak guardrails (arxiv.org/abs/2607.18295) · deep learning for wireless channel models',
     now: 'open to Summer 2027 research & internships',
     contact: 'ANIKETKU001@e.ntu.edu.sg',
     resume: 'opening resume.pdf ...',

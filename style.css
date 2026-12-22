@@ -257,6 +257,10 @@ button { font: inherit; cursor: pointer; }
 .research { padding: 26px; display: flex; flex-direction: column; gap: 12px; }
 .research h3 { font-size: 21px; font-weight: 600; line-height: 1.35; }
 .research > p { font-size: 14px; line-height: 1.7; color: var(--muted); }
+.research h3 a { color: var(--text); }
+.research h3 a:hover { color: var(--blue); }
+.research .authors b { color: var(--text); font-weight: 600; }
+.research .authors span { color: var(--dim); font-size: 12px; white-space: nowrap; }
 .research .fig { border-radius: 10px; border: 1px solid var(--line); }
 .fig-box { margin: 0; background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
 .fig-box svg { width: 100%; height: auto; display: block; }
