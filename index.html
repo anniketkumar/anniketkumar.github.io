@@ -91,6 +91,27 @@
 
       <article class="feature glass">
         <div class="feature-text">
+          <p class="tags mono"><span>recommender</span><span>full stack</span><span>live demo</span></p>
+          <h3>ShelfSense</h3>
+          <p class="hook">An online shop that works out what you'd want next.</p>
+          <p>An end-to-end recommender trained on 28.8 million real H&amp;M purchases. One model narrows 105,000 products down to 200, a second puts them in order, and an API serves them to a storefront and an admin console, with monitoring and gated releases behind it.</p>
+          <p>I also tried a bandit layer that learns from clicks. It didn't beat the plain ranker, and the report says so.</p>
+          <div class="stats">
+            <div><b>+37%</b><span class="mono">ranking vs best baseline</span></div>
+            <div><b>44 ms</b><span class="mono">p95 at 50 requests/s</span></div>
+          </div>
+          <p class="stack mono"><span>PyTorch</span><span>LightGBM</span><span>FastAPI</span><span>Next.js</span><span>MySQL</span><span>Docker</span></p>
+          <p class="links"><a href="https://shelfsense-6j7m.vercel.app" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/anniketkumar/shelfsense" target="_blank" rel="noopener">Source ↗</a></p>
+        </div>
+        <div class="feature-visual panel">
+          <p class="panel-label mono">switch customer, and the picks change</p>
+          <video class="shot" src="images/shelfsense.mp4" poster="images/shelfsense.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="Recording of the ShelfSense storefront: choosing a different demo customer changes the recommended products"></video>
+          <p class="panel-note mono">the demo shop is made up · it sleeps when idle, so the first load can take a few minutes</p>
+        </div>
+      </article>
+
+      <article class="feature glass">
+        <div class="feature-text">
           <p class="tags mono"><span>CV</span><span>RL</span><span>simulation</span></p>
           <h3>AltiSeek</h3>
           <p class="hook">Fly high and you see more sea. Fly low and you see the person.</p>
