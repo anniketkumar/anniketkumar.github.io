@@ -60,21 +60,6 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   });
 })();
 
-// ---------- Image Signal: the file-format leak demo ----------
-(function () {
-  var buttons = document.querySelectorAll('[data-fmt]');
-  var verdict = document.getElementById('verdict');
-  if (!verdict) return;
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      buttons.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-      var png = b.dataset.fmt === 'png';
-      verdict.textContent = png ? 'AI-generated' : 'real photo';
-      verdict.classList.toggle('real', !png);
-    });
-  });
-})();
-
 // ---------- the little terminal in the contact section ----------
 (function () {
   var form = document.getElementById('term-form');
@@ -85,7 +70,7 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   var commands = {
     help: 'commands: whoami, projects, research, now, koi, contact, resume, clear',
     whoami: 'cs undergrad · RL + CV · singapore (GMT+8)',
-    projects: 'shelfsense · gnn-algorithms · othello-zero · image-signal · maxinforl · sentinel · dice',
+    projects: 'shelfsense · gnn-algorithms · othello-zero · maxinforl · image-signal · sentinel · dice',
     koi: 'they are procedural: a spine of 14 joints each, drawn under a 2D wave equation. click the water to feed them.',
     research: 'limits of jailbreak guardrails (arxiv.org/abs/2607.18295) · deep learning for wireless channel models',
     now: 'open to Summer 2027 research & internships',

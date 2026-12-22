@@ -220,42 +220,42 @@
 
       <article class="feature glass">
         <div class="feature-text">
-          <p class="tags mono"><span>CV</span><span>evaluation</span></p>
-          <h3>Image Signal</h3>
-          <p class="hook">The benchmark was grading the file format, not the image.</p>
-          <p>Standard AI-image benchmarks leak their labels through the container: PNG vs JPEG alone scores 100% on zero pixels. I built a decode pipeline that closes 12 of 13 metadata leaks, and a robustness harness that exposes a 0.54–0.89 TPR@1%FPR spread across 7 generators.</p>
+          <p class="tags mono"><span>RL</span><span>exploration</span><span>replication</span></p>
+          <h3>MaxInfoRL, replicated</h3>
+          <p class="hook">Same agent, same task. Curiosity is the difference between 0 and 5 out of 5.</p>
+          <p>A from-scratch study of MaxInfoRL (ICLR 2025). The agent has to swing a pendulum upright, but it only gets a reward once it's nearly there. A standard agent (SAC) never finds that reward. Add a bonus for visiting states it can't predict yet, and it solves the task on every run.</p>
+          <p>Too much curiosity hurts, though: with a large fixed bonus it learns to balance, then keeps wandering off. Letting the bonus tune itself fixes that, and so does a small fixed one.</p>
           <div class="stats">
-            <div><b>12 / 13</b><span class="mono">metadata leaks closed</span></div>
-            <div><b>7</b><span class="mono">generators stress-tested</span></div>
+            <div><b>5/5 vs 0/5</b><span class="mono">runs solved, with vs without</span></div>
+            <div><b>92% vs 20%</b><span class="mono">of states explored early on</span></div>
           </div>
-          <p class="stack mono"><span>Python</span><span>PyTorch</span></p>
-          <p class="links"><a href="https://github.com/anniketkumar/aigc-detect" target="_blank" rel="noopener">Source ↗</a></p>
+          <p class="stack mono"><span>PyTorch</span><span>SAC</span><span>Gymnasium</span><span>Gaussian processes</span></p>
+          <p class="links"><a href="https://github.com/anniketkumar/maxinforl-replication/blob/main/report/report.pdf" target="_blank" rel="noopener">Report ↗</a><a href="https://github.com/anniketkumar/maxinforl-replication" target="_blank" rel="noopener">Source ↗</a></p>
         </div>
         <div class="feature-visual panel">
-          <p class="panel-label mono">try it · same blank image, different container</p>
-          <div class="leak">
-            <div class="blank mono">0 pixels of signal</div>
-            <div>
-              <div class="seg mono" role="group" aria-label="File format">
-                <button type="button" data-fmt="png" aria-pressed="true">.png</button>
-                <button type="button" data-fmt="jpeg">.jpeg</button>
-              </div>
-              <p class="mono small dim">a naive detector says</p>
-              <p class="verdict" id="verdict" aria-live="polite">AI-generated</p>
-              <p class="mono small dim">confidence 1.00</p>
-            </div>
-          </div>
-          <p class="panel-note mono">it learned the file format, not the pixels</p>
+          <p class="panel-label mono">score while learning · real results</p>
+          <svg class="chart" viewBox="0 0 360 232" role="img" aria-label="Line chart of average score over 100,000 training steps. Without curiosity the score stays at 0. With self-tuned curiosity it climbs to about 156. With too much curiosity it peaks near 141, then falls back to about 65.">
+            <path d="M40 20H336M40 107H336M40 194H336" stroke="#1b2d47"/>
+            <g fill="#8d9bb0" font-size="11" font-family="JetBrains Mono, monospace">
+              <g text-anchor="end"><text x="32" y="24">160</text><text x="32" y="111">80</text><text x="32" y="198">0</text></g>
+              <g text-anchor="middle"><text x="54" y="214">5k</text><text x="181" y="214">50k</text><text x="322" y="214">100k</text></g>
+            </g>
+            <path d="M54.0 194.0L68.1 153.3L82.2 129.8L96.3 40.2L110.4 111.1L124.5 81.7L138.6 83.4L152.7 77.1L166.8 60.0L180.9 86.9L195.1 80.1L209.2 104.3L223.3 123.4L237.4 124.0L251.5 127.9L265.6 103.5L279.7 116.4L293.8 120.0L307.9 123.5L322.0 122.9" stroke="#8d9bb0" stroke-width="2" stroke-dasharray="5 4" fill="none" stroke-linejoin="round"/>
+            <path d="M54.0 194.0L68.1 194.0L82.2 194.0L96.3 194.0L110.4 194.0L124.5 194.0L138.6 194.0L152.7 194.0L166.8 194.0L180.9 194.0L195.1 194.0L209.2 194.0L223.3 194.0L237.4 194.0L251.5 194.0L265.6 194.0L279.7 194.0L293.8 194.0L307.9 194.0L322.0 194.0" stroke="#f0603a" stroke-width="2.5" fill="none"/>
+            <path d="M54.0 194.0L68.1 158.0L82.2 61.2L96.3 44.5L110.4 71.6L124.5 28.3L138.6 28.9L152.7 59.4L166.8 28.2L180.9 27.8L195.1 27.9L209.2 27.1L223.3 26.8L237.4 27.1L251.5 26.1L265.6 25.7L279.7 25.9L293.8 25.3L307.9 25.0L322.0 24.6" stroke="#9fd3f5" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+            <g font-size="12" font-family="JetBrains Mono, monospace" text-anchor="end"><text x="322" y="16" fill="#9fd3f5">self-tuned curiosity</text><text x="322" y="146" fill="#8d9bb0">too much curiosity</text><text x="322" y="186" fill="#f0603a">no curiosity</text></g>
+          </svg>
+          <p class="panel-note mono">across: training steps · average of 5 runs · one small task, not the paper's benchmarks</p>
         </div>
       </article>
 
       <h3 class="sub mono">more from the workbench</h3>
       <div class="cards">
-        <a class="card glass" href="https://github.com/anniketkumar/maxinforl-replication" target="_blank" rel="noopener">
-          <p class="mono kicker">RL · replication</p>
-          <h4>MaxInfoRL, replicated</h4>
-          <p>From-scratch replication of MaxInfoRL (ICLR 2025). With an information-gain bonus, SAC solves a sparse pendulum on 5/5 seeds where plain SAC solves 0/5.</p>
-          <p class="mono dim small">PyTorch · SAC · GPs</p>
+        <a class="card glass" href="https://github.com/anniketkumar/aigc-detect" target="_blank" rel="noopener">
+          <p class="mono kicker">CV · evaluation</p>
+          <h4>Image Signal</h4>
+          <p>AI-image benchmarks can leak the answer through the file format: PNG vs JPEG alone scores 100%. This pipeline closes 12 of 13 metadata leaks, then stress-tests detectors on 7 generators.</p>
+          <p class="mono dim small">Python · PyTorch</p>
         </a>
         <a class="card glass" href="https://github.com/anniketkumar/sentinel" target="_blank" rel="noopener">
           <p class="mono kicker">RL · multi-agent</p>
