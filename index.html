@@ -15,14 +15,6 @@
 
   <meta name="theme-color" content="#030818">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script>
-    // Apply the saved display mode before the page paints (full is the default)
-    (function () {
-      var m = 'full';
-      try { m = localStorage.getItem('mode') || 'full'; } catch (e) {}
-      document.documentElement.setAttribute('data-mode', m === 'simple' ? 'simple' : 'full');
-    })();
-  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,13 +33,8 @@
         <a href="#work">01 work</a>
         <a href="#research">02 research</a>
         <a href="#experience">03 experience</a>
-        <a class="full-only" href="#playground">04 playground</a>
-        <a href="#contact">05 contact</a>
+        <a href="#contact">04 contact</a>
       </nav>
-      <div class="mode-switch mono" role="group" aria-label="Display mode">
-        <button type="button" data-set-mode="simple">simple</button>
-        <button type="button" data-set-mode="full">full</button>
-      </div>
     </div>
   </header>
 
@@ -74,7 +61,7 @@
            data-box="left top width height". Redo them if you change the photo. -->
       <figure class="hero-photo">
         <img src="images/hero.jpg" alt="Aniket standing in front of The Hive at NTU" width="1280" height="960">
-        <div class="scan full-only" aria-hidden="true"></div>
+        <div class="scan" aria-hidden="true"></div>
         <div class="det" style="left: 23.3%; top: 9%; width: 59.5%; height: 73.3%;" aria-hidden="true"><span>the hive 0.96</span></div>
         <div class="det det-me" style="left: 36.4%; top: 53.3%; width: 26.6%; height: 46.7%;" aria-hidden="true"><span>aniket 0.98</span></div>
       </figure>
@@ -98,7 +85,7 @@
           <p class="stack mono"><span>PyTorch</span><span>PPO</span><span>PX4 / Gazebo</span><span>ROS 2</span></p>
           <p class="links"><a href="https://github.com/anniketkumar/altiseek" target="_blank" rel="noopener">Source ↗</a><a href="https://github.com/anniketkumar/altiseek/blob/main/docs/paper.md" target="_blank" rel="noopener">Write-up ↗</a></p>
         </div>
-        <div class="feature-visual panel full-only">
+        <div class="feature-visual panel">
           <p class="panel-label mono">illustration · the search loop</p>
           <svg class="belief" viewBox="0 0 360 240" role="img" aria-label="Illustration: a sea grid shaded by the drone's belief of where a person is, with the drone's path heading toward the brightest area">
             <rect width="360" height="240" fill="#041029"/>
@@ -123,7 +110,7 @@
           <p class="stack mono"><span>PyTorch</span><span>MCTS</span><span>NumPy</span></p>
           <p class="links"><a href="https://github.com/anniketkumar/othello-zero" target="_blank" rel="noopener">Source ↗</a></p>
         </div>
-        <div class="feature-visual panel full-only">
+        <div class="feature-visual panel">
           <p class="panel-label mono">how much does search matter? · real results</p>
           <div class="othello">
             <svg class="board" viewBox="0 0 216 216" role="img" aria-label="A 6 by 6 Othello position"></svg>
@@ -156,7 +143,7 @@
           <p class="stack mono"><span>Python</span><span>PyTorch</span></p>
           <p class="links"><a href="https://github.com/anniketkumar/aigc-detect" target="_blank" rel="noopener">Source ↗</a></p>
         </div>
-        <div class="feature-visual panel full-only">
+        <div class="feature-visual panel">
           <p class="panel-label mono">try it · same blank image, different container</p>
           <div class="leak">
             <div class="blank mono">0 pixels of signal</div>
@@ -256,7 +243,7 @@
 
     <!-- ======================= EXPERIENCE ======================= -->
     <section class="section" id="experience">
-      <h2 class="section-head"><span class="num mono">03</span><span class="shine">Experience<span class="full-only"> &amp; education</span></span></h2>
+      <h2 class="section-head"><span class="num mono">03</span><span class="shine">Experience &amp; education</span></h2>
       <div class="exp">
         <!-- Newest first. Copy an <li> to add one. -->
         <ol class="timeline">
@@ -267,8 +254,7 @@
           <li><span class="when mono">2025 – 2026</span><div><h3>Technology Subcommittee Member</h3><p>IEEE NTU Student Branch</p></div></li>
         </ol>
         <aside class="edu glass">
-          <h2 class="section-head simple-only"><span class="num mono">04</span><span class="shine">Education</span></h2>
-          <p class="mono dim small full-only">education</p>
+          <p class="mono dim small">education</p>
           <h3>B.Comp (Hons) Computer Science</h3>
           <p>Nanyang Technological University · Aug 2025 – present · expected May 2029</p>
           <hr>
@@ -279,63 +265,10 @@
       </div>
     </section>
 
-    <!-- ======================= PLAYGROUND ======================= -->
-    <section class="section full-only" id="playground">
-      <h2 class="section-head"><span class="num mono">04</span><span class="shine">Watch a policy learn</span></h2>
-      <div class="play">
-        <div class="panel grid-wrap">
-          <div class="qgrid" id="qgrid" role="grid" aria-label="Gridworld. Click a cell to add or remove a wall."></div>
-        </div>
-        <div class="play-side">
-          <p>A tabular Q-learning agent, learning from scratch in your browser right now. Brighter cells are states it values more, arrows are its current greedy policy, and the violet trail is the route it would take. Click any cell to add or remove a wall and watch it re-plan.</p>
-          <div class="stats three">
-            <div><b id="q-ep">0</b><span class="mono">episodes</span></div>
-            <div><b id="q-eps">1.00</b><span class="mono">ε (explore)</span></div>
-            <div><b class="violet" id="q-len">—</b><span class="mono">steps to goal</span></div>
-          </div>
-          <div class="controls mono">
-            <button type="button" class="btn btn-primary" id="q-run">pause</button>
-            <button type="button" class="btn" id="q-speed">speed: 1×</button>
-            <button type="button" class="btn" id="q-reset">reset Q-table</button>
-          </div>
-          <div class="opt">
-            <span class="mono dim small">click a cell to</span>
-            <div class="seg mono" role="group" aria-label="What a click on the grid does">
-              <button type="button" data-tool="wall" aria-pressed="true">toggle wall</button>
-              <button type="button" data-tool="goal">move goal ★</button>
-              <button type="button" data-tool="start">move start</button>
-            </div>
-          </div>
-          <div class="opt">
-            <span class="mono dim small">layout</span>
-            <div class="seg mono" role="group" aria-label="Layout">
-              <button type="button" data-preset="maze" aria-pressed="true">maze</button>
-              <button type="button" data-preset="open">open field</button>
-              <button type="button" data-preset="cliff">cliff</button>
-            </div>
-            <p class="mono dim small">stepping into the cliff costs −1 and sends you back to the start</p>
-          </div>
-          <div class="opt">
-            <span class="mono dim small">algorithm</span>
-            <div class="seg mono" role="group" aria-label="Algorithm">
-              <button type="button" data-algo="q" aria-pressed="true">Q-learning</button>
-              <button type="button" data-algo="sarsa">SARSA</button>
-            </div>
-            <p class="mono dim small">tip: on the cliff, Q-learning hugs the edge and SARSA takes the safe road</p>
-          </div>
-          <div class="opt sliders mono small">
-            <label>α learning rate <output id="q-alpha-v">0.50</output><input id="q-alpha" type="range" min="0.05" max="1" step="0.05" value="0.5"></label>
-            <label>γ discount <output id="q-gamma-v">0.95</output><input id="q-gamma" type="range" min="0.5" max="0.99" step="0.01" value="0.95"></label>
-          </div>
-          <p class="mono dim small">step −0.04 · wall bump −0.3 · goal +1 · ε decays to 0.05</p>
-        </div>
-      </div>
-    </section>
-
     <!-- ======================= CONTACT ======================= -->
     <section class="section contact" id="contact">
       <div class="contact-text">
-        <span class="num mono">05</span>
+        <span class="num mono">04</span>
         <h2 class="shine">Working on something interesting?</h2>
         <p>Email is the fastest way to reach me.</p>
         <a class="btn btn-primary" href="mailto:ANIKETKU001@e.ntu.edu.sg">ANIKETKU001@e.ntu.edu.sg</a>
@@ -345,7 +278,7 @@
           <a href="resume.pdf" target="_blank" rel="noopener">résumé</a>
         </p>
       </div>
-      <div class="term panel full-only">
+      <div class="term panel">
         <div class="term-bar"><span></span><span></span><span></span><em class="mono">aniket@ntu: ~</em></div>
         <div class="term-body mono" id="term-out" aria-live="polite">
           <p><b>$</b> whoami</p>
