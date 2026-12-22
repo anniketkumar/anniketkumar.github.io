@@ -8,15 +8,17 @@ Plain HTML, CSS and JavaScript, hosted on GitHub Pages. No build step and no lib
 
 ## What's on the page
 
-- A hero where a detector "finds" me in the cover photo
-- Three featured projects (AltiSeek, Othello Zero, Image Signal), each with a small demo
-- A tabular Q-learning agent that trains live in the browser
+- A koi pond with simulated water: move over it for ripples, click to feed the fish
+- Five featured projects, starting with ShelfSense and the GNN project
+- Feed the koi, a small game where a koi learns each pond by Q-learning, live in the browser
 - A tiny terminal in the contact section (type `help`)
-- A simple mode that hides the demos and animations; motion also switches off for anyone with reduced motion turned on
+- Animation switches off for anyone with reduced motion turned on
 
 ## Editing
 
 - `index.html` holds all the content, section by section
 - `style.css` holds the colours and layout; the palette is the variables at the top
-- `script.js` holds the demos
-- `images/hero.jpg` is the cover photo; the detection boxes are positioned in `index.html`
+- `pond.js` draws the koi and the water
+- `game.js` is the Feed the koi game; the ponds are the maps at the top
+- `script.js` holds the smaller demos
+- `images/hero.jpg` is my photo; the detection boxes are positioned in `index.html`
