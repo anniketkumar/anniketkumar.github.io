@@ -376,3 +376,9 @@ button { font: inherit; cursor: pointer; }
 }
 
 .cards .card-more { grid-column: 1 / -1; }
+
+@media (max-width: 600px) {
+  .fig-box { padding: 14px 12px; }
+  .fig-box svg { overflow: visible; }
+  .fig-box svg g[font-size] { font-size: 14px; }
+}
