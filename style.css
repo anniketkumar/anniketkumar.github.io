@@ -247,6 +247,9 @@ button { font: inherit; cursor: pointer; }
 .research .fig { border-radius: 10px; border: 1px solid var(--line); }
 .fig-box { margin: 0; background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
 .fig-box svg { width: 100%; height: auto; display: block; }
+/* the stand-in curve slides onto the real one */
+.fit { animation: fit 7s ease-in-out infinite; }
+@keyframes fit { 0%, 8% { transform: translate(38px, 0); opacity: 0.35; } 45%, 92% { transform: none; opacity: 1; } 100% { transform: translate(38px, 0); opacity: 0.35; } }
 .fig-box figcaption { font-size: 11px; color: var(--dim); }
 @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
 
