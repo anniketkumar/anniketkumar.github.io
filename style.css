@@ -369,3 +369,5 @@ button { font: inherit; cursor: pointer; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+.cards .card-more { grid-column: 1 / -1; }
