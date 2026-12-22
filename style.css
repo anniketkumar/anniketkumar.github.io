@@ -242,6 +242,8 @@ button { font: inherit; cursor: pointer; }
 .research > p { font-size: 14px; line-height: 1.7; color: var(--muted); }
 .research h3 a { color: var(--text); }
 .research h3 a:hover { color: var(--blue); }
+.research > .hook { font-size: 17px; line-height: 1.5; color: var(--text); }
+.research > p:last-child { margin-top: auto; padding-top: 6px; }
 .research .authors b { color: var(--text); font-weight: 600; }
 .research .authors span { color: var(--dim); font-size: 12px; white-space: nowrap; }
 .research .fig { border-radius: 10px; border: 1px solid var(--line); }
